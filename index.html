@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="fr"><head><meta charset="utf-8"><title>Jeux de soirée</title>
-<meta name="description" content="Loup-Garou, Undercover, L’Espion et cinq autres jeux à jouer entre amis, chacun sur son téléphone.">
+<meta name="description" content="Loup-Garou, Undercover, L’Espion et six autres jeux à jouer entre amis, chacun sur son téléphone.">
 <meta property="og:title" content="Jeux de soirée"><meta property="og:description" content="Ouvre le lien, entre ton prénom, joue.">
 <meta name="theme-color" content="#4a1023"><link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%23e5402a'/><circle cx='50' cy='50' r='30' fill='%23fff0e6'/><circle cx='40' cy='45' r='5'/><circle cx='60' cy='45' r='5'/><path d='M36 58q14 14 28 0' fill='none' stroke='black' stroke-width='5'/></svg>">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -67,6 +67,7 @@ dialog button{background:#f0e2d6;width:100%;margin-top:10px}
 .pal{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:7px}.pal button{background:var(--i);min-height:44px;padding:0;font-size:13px;color:#241019}.pal button[aria-pressed=true]{outline:4px solid var(--fg);outline-offset:-4px;box-shadow:inset 0 0 0 7px #fff}
 .tools{display:flex;gap:7px}.mid>input{flex:none}.tools button[data-a='@undo'],.tools button[data-a='@wipe']{flex:1.7;font-size:15px}.tools button{flex:1 1 0;padding:4px;display:grid;place-items:center}.tools button[aria-pressed=true]{background:var(--fg);color:var(--bg)}.tools i{width:var(--z);height:var(--z);border-radius:50%;background:currentColor}
 .album{display:grid;gap:18px}.step{display:flex;gap:10px;align-items:flex-start}.step>svg{width:48px;height:48px;flex:none}.step>div{flex:1}.say{background:#fff8f0;color:#241019;border-radius:4px 16px 16px 16px;padding:12px 16px;font-size:20px;font-weight:600;overflow-wrap:anywhere}
+.trow{display:flex;justify-content:space-between;margin-top:6px}.bdg{flex:none}.die svg{animation:die .8s ease-out}@keyframes die{from{transform:rotate(-540deg) scale(.4)}}@media(prefers-reduced-motion:reduce){.die svg{animation:none}}
 #net{position:fixed;left:12px;right:12px;top:10px;z-index:9;background:#fff8f0;color:#241019;border-radius:14px;padding:12px 16px;font-weight:600;max-width:520px;margin:auto}#net[hidden]{display:none}
 #code{text-transform:uppercase;font:400 34px "Lilita One",sans-serif;letter-spacing:.14em;text-align:center}
 .hero{border-radius:22px;overflow:hidden}.hero svg{display:block;width:100%;height:clamp(170px,30vh,280px)}
@@ -2455,6 +2456,258 @@ const WHO=`oublierait son propre anniversaire|survivrait le plus longtemps aux z
 
 const IDEAS=`Un chat qui conduit un bus|Une grand-mère qui fait du skate|Un pingouin au restaurant|Un vampire chez le dentiste|Une vache dans un ascenseur|Le Père Noël en panne d’essence|Un requin qui prend un bain|Une pizza qui fait du sport|Un dinosaure à la plage|Un escargot qui gagne une course|Un fantôme qui a peur du noir|Une girafe dans une voiture trop petite|Un robot amoureux d’un grille-pain|Un chien qui promène son maître|Un pirate qui a le mal de mer|Une licorne au bureau|Un poulpe qui joue de la batterie|Un ours qui vole un pique-nique|Un cactus qui veut un câlin|Un ninja qui rate son saut|La tour Eiffel en vacances|Un bébé président|Un extraterrestre qui fait ses courses|Une sorcière dont le balai est en panne|Un croissant qui se bat avec une baguette|Un mouton chez le coiffeur|Un hamster qui soulève des haltères|Un roi coincé aux toilettes|Un mariage sous la pluie|Un éléphant sur un trampoline|Une souris qui effraie un lion|Un cuisinier poursuivi par un homard|Un zombie qui a raté son bus|Un astronaute qui étend son linge|Une tortue avec une fusée sur le dos|Un pigeon qui vole un sandwich|Un bonhomme de neige à la piscine|Un crocodile chez le pédicure|Un magicien qui perd son lapin|Un koala trop fatigué pour travailler|Une banane qui glisse sur un humain|Un détective qui cherche ses lunettes|Une abeille allergique aux fleurs|Un cheval qui monte un cavalier|Un loup-garou chez le toiletteur|Un volcan qui éternue|Un poisson qui apprend à voler|Un dragon qui allume un barbecue|Un singe qui passe le permis|Une statue qui a envie de se gratter|Un hibou insomniaque|Un kangourou qui livre des colis|Des frites qui fuient le ketchup|Un arbitre attaqué par des poules|Un sumo qui fait de la danse classique|Un chat qui passe un entretien d’embauche|Une momie qui n’a plus de papier toilette|Un surfeur sur une vague de fromage|Un hérisson dans un magasin de ballons|Un touriste perdu sur la Lune`.split('|');
 
+/* Silence, ça tourne ! Cartes écrites pour ce site. */
+const rows=s=>s.trim().split('\n').map(l=>l.split('/'));
+const CINE={
+// question / bonne réponse / fausse / fausse
+quiz:rows(`Qui joue Jack dans Titanic ?/Leonardo DiCaprio/Brad Pitt/Matt Damon
+Qui réalise Jurassic Park ?/Steven Spielberg/James Cameron/George Lucas
+Qui joue Driss dans Intouchables ?/Omar Sy/Jamel Debbouze/Jean-Pascal Zadi
+Quel animal est Nemo ?/Un poisson-clown/Un hippocampe/Un poisson-lune
+Qui joue le Joker dans The Dark Knight ?/Heath Ledger/Jared Leto/Joaquin Phoenix
+Qui joue Néo dans Matrix ?/Keanu Reeves/Tom Cruise/Will Smith
+De quelle couleur est la pilule que prend Néo ?/Rouge/Bleue/Verte
+Qui joue Amélie Poulain ?/Audrey Tautou/Marion Cotillard/Mélanie Laurent
+Qui joue Obélix au cinéma dans Mission Cléopâtre ?/Gérard Depardieu/Christian Clavier/Alain Chabat
+Qui réalise Astérix et Obélix : Mission Cléopâtre ?/Alain Chabat/Claude Zidi/Dany Boon
+Qui joue Jack Sparrow dans Pirates des Caraïbes ?/Johnny Depp/Orlando Bloom/Javier Bardem
+Quel est le métier de Rémy dans Ratatouille ?/Cuisinier/Goûteur du roi/Facteur
+Qui joue Harry Potter au cinéma ?/Daniel Radcliffe/Rupert Grint/Tom Felton
+Qui joue Hermione Granger ?/Emma Watson/Emma Stone/Emma Roberts
+Dans quelle ville se passe La La Land ?/Los Angeles/New York/Chicago
+Qui joue Barbie dans le film de 2023 ?/Margot Robbie/Scarlett Johansson/Sydney Sweeney
+Qui joue Ken dans le film Barbie de 2023 ?/Ryan Gosling/Ryan Reynolds/Chris Evans
+Qui joue Forrest Gump ?/Tom Hanks/Robin Williams/Jim Carrey
+Quel objet Frodon doit-il détruire ?/Un anneau/Une épée/Une couronne
+Quel sport pratique Rocky Balboa ?/La boxe/Le judo/Le catch
+Qui joue Iron Man ?/Robert Downey Jr./Chris Hemsworth/Mark Ruffalo
+Quelle voiture sert de machine dans Retour vers le futur ?/Une DeLorean/Une Mustang/Une Cadillac
+Qui joue Maximus dans Gladiator ?/Russell Crowe/Mel Gibson/Gerard Butler
+Dans quelle région se passe Bienvenue chez les Ch’tis ?/Le Nord/La Bretagne/L’Alsace
+Qui réalise Pulp Fiction ?/Quentin Tarantino/Martin Scorsese/David Fincher
+Comment s’appelle le cow-boy de Toy Story ?/Woody/Buzz/Andy
+Comment s’appelle le lion héros du Roi lion ?/Simba/Scar/Timon
+Quel animal est Baloo ?/Un ours/Une panthère/Un tigre
+Qui joue Edward aux mains d’argent ?/Johnny Depp/Tim Burton/Winona Ryder
+Qui joue Monsieur Brochant dans Le Dîner de cons ?/Thierry Lhermitte/Jacques Villeret/Daniel Prévost
+Qui réalise Avatar ?/James Cameron/Ridley Scott/Peter Jackson
+Quelle est la couleur des Na’vi dans Avatar ?/Bleue/Verte/Violette
+Qui joue Edith Piaf dans La Môme ?/Marion Cotillard/Isabelle Adjani/Sophie Marceau
+Qui joue James Bond dans Skyfall ?/Daniel Craig/Pierce Brosnan/Sean Connery
+Comment s’appelle l’ogre vert de DreamWorks ?/Shrek/Hulk/Le Grinch
+Quel film coréen reçoit l’Oscar du meilleur film en 2020 ?/Parasite/Old Boy/Dernier train pour Busan
+Qui joue l’artiste vedette du muet dans The Artist ?/Jean Dujardin/Gilles Lellouche/Vincent Cassel
+Comment s’appelle la poupée tueuse de Jeu d’enfant ?/Chucky/Annabelle/Billy
+Qui joue Oppenheimer dans le film de 2023 ?/Cillian Murphy/Matt Damon/Christian Bale
+Quel âge a Kevin dans Maman, j’ai raté l’avion ?/8 ans/6 ans/11 ans`),
+// film / scène à mimer
+mime:rows(`Titanic/Les bras ouverts à l’avant du bateau
+Les Dents de la mer/La baignade tourne mal
+King Kong/Au sommet d’un gratte-ciel
+Matrix/Éviter les balles au ralenti
+Le Roi lion/Présenter le bébé à la savane
+E.T., l’extra-terrestre/Le vélo devant la Lune
+Rocky/L’entraînement sur les marches
+Ghost/L’atelier de poterie
+Psychose/La douche
+Ratatouille/Le rat cuisinier caché sous la toque
+Harry Potter/Traverser le mur de la gare
+Spider-Man/Tisser et se balancer entre les immeubles
+Jurassic Park/Se cacher du tyrannosaure
+Star Wars/Le duel au sabre laser
+Mission : Impossible/Suspendu à un câble sans toucher le sol
+Forrest Gump/La boîte de chocolats sur le banc
+Dirty Dancing/Le grand porté
+Edward aux mains d’argent/Tailler une haie
+Pirates des Caraïbes/La démarche du capitaine
+Indiana Jones/Fuir devant une énorme boule
+Kung Fu Panda/L’entraînement pour des raviolis
+La Reine des neiges/Construire un palais de glace
+Terminator/Le robot qui ne s’arrête jamais
+Mary Poppins/S’envoler avec un parapluie
+Les Temps modernes/Serrer des boulons à la chaîne
+L’Exorciste/La tête qui tourne
+Bienvenue chez les Ch’tis/La tournée du facteur
+Maman, j’ai raté l’avion/L’après-rasage qui pique
+La Belle et la Bête/Le bal en robe
+Top Gun/Piloter un avion de chasse
+Pinocchio/Le nez qui s’allonge
+Karaté Kid/Lustrer la voiture pour apprendre à se battre
+Le Seigneur des anneaux/Barrer la route au démon
+Vice-Versa/Des émotions aux commandes
+Alien/Le repas gâché par un ventre douloureux
+Gladiator/Le pouce levé ou baissé
+Black Swan/La danseuse qui se transforme
+Sister Act/La chorale de religieuses déchaînée
+Le Grand Bleu/Descendre en apnée
+Madagascar/Le lion qui danse`),
+// film / trois mots interdits
+mots:rows(`Titanic/bateau/iceberg/amour
+Avatar/bleu/planète/Pandora
+Shrek/ogre/vert/âne
+Intouchables/fauteuil/ami/banlieue
+Le Monde de Nemo/poisson/mer/père
+Batman/chauve-souris/Joker/masque
+Joker/clown/rire/Batman
+Barbie/poupée/rose/Ken
+Inception/rêve/toupie/dormir
+Interstellar/espace/temps/fille
+Astérix et Obélix : Mission Cléopâtre/Gaulois/Égypte/nez
+Le Dîner de cons/idiot/allumettes/invité
+Les Visiteurs/Moyen Âge/chevalier/futur
+Taxi/voiture/Marseille/police
+Le Père Noël est une ordure/décembre/cadeau/téléphone
+La Grande Vadrouille/guerre/Allemands/planeur
+OSS 117 : Le Caire, nid d’espions/agent/Égypte/secret
+Camping/tente/vacances/Patrick
+Cendrillon/chaussure/minuit/citrouille
+Blanche-Neige/nains/pomme/miroir
+Aladdin/lampe/génie/tapis
+Toy Story/jouets/cow-boy/astronaute
+Là-haut/ballons/maison/vieux
+Cars/voiture/course/rouge
+Jurassic World/dinosaure/parc/île
+Hunger Games/arc/survie/arène
+Twilight/vampire/loup/amour
+Fast and Furious/voiture/vitesse/famille
+Men in Black/extraterrestre/costume/noir
+SOS Fantômes/chasser/aspirateur/New York
+Scream/masque/couteau/téléphone
+Le Cinquième Élément/orange/taxi/futur
+Léon/tueur/plante/fille
+Le Fabuleux Destin d’Amélie Poulain/Montmartre/nain/bonheur
+Les Choristes/chant/école/professeur
+Un indien dans la ville/Paris/jungle/fils
+Le Silence des agneaux/cannibale/FBI/masque
+Seul au monde/île/ballon/avion
+Charlie et la Chocolaterie/usine/ticket/bonbon
+Oppenheimer/bombe/guerre/physique`),
+// film / résumé volontairement mauvais
+resume:rows(`Titanic/Une croisière gâchée par un glaçon et une planche trop petite pour deux.
+Le Seigneur des anneaux/Des amis marchent pendant neuf heures pour rapporter un bijou.
+Le Monde de Nemo/Un père trop inquiet traverse l’océan parce que son fils n’a pas écouté.
+Ratatouille/Un problème d’hygiène devient le meilleur restaurant de Paris.
+Maman, j’ai raté l’avion/Un enfant oublié transforme sa maison en piège mortel pour deux bricoleurs.
+Cendrillon/Un homme cherche une femme uniquement grâce à sa pointure.
+La Belle et la Bête/Une lectrice tombe amoureuse de son propriétaire, qui perd ses poils.
+King Kong/Un célibataire géant grimpe trop haut pour impressionner une blonde.
+Jurassic Park/Un grand-père ouvre un zoo sans tester les clôtures.
+Harry Potter à l’école des sorciers/Un orphelin change d’école et se fait un ennemi sans nez.
+Pinocchio/Un menuisier solitaire se fabrique un fils qui ment mal.
+Les Dents de la mer/Un maire refuse de fermer la plage. Il aurait dû.
+E.T., l’extra-terrestre/Un touriste fripé veut juste téléphoner chez lui.
+Matrix/Un informaticien accepte un comprimé d’un inconnu à lunettes noires.
+Spider-Man/Une piqûre d’insecte ruine la vie sociale d’un lycéen.
+La Reine des neiges/Une jeune femme quitte sa famille et règle ses problèmes en chantant dans le froid.
+Bienvenue chez les Ch’tis/Un postier muté découvre qu’il pleut, mais que les gens sont gentils.
+Intouchables/Un entretien d’embauche raté finit en parapente.
+Le Dîner de cons/Un mal de dos et un invité trop serviable détruisent une vie entière.
+Astérix et Obélix : Mission Cléopâtre/Un architecte en retard triche avec une boisson énergisante.
+Forrest Gump/Un homme raconte toute sa vie à des gens qui attendent le bus.
+Shrek/Un propriétaire mal luné se marie pour récupérer son marécage.
+Toy Story/Un cow-boy jaloux pousse son nouveau collègue par la fenêtre.
+Retour vers le futur/Un ado doit empêcher sa mère de tomber amoureuse de lui.
+Le Roi lion/Un héritier part vivre avec deux marginaux et mange des insectes.
+Avatar/Un militaire préfère son corps bleu et change de camp.
+Blanche-Neige/Une fugueuse s’installe chez sept mineurs et accepte un fruit douteux.
+Seul au monde/Un livreur se fait un ami rond et gonflable.
+Edward aux mains d’argent/Un jardinier timide coiffe tout le quartier, mais serre mal les mains.
+Barbie/Une poupée découvre la cellulite et part en voyage.
+Le Diable s’habille en Prada/Une stagiaire apporte des cafés à une patronne qui ne dit pas merci.
+Very Bad Trip/Trois amis perdent un marié et trouvent un tigre.
+Sixième Sens/Un enfant explique très tard à son psy ce qui ne va pas.
+Là-haut/Un retraité évite la maison de repos en déménageant sans camion.
+Inception/Des cambrioleurs dorment très profondément au travail.
+Gladiator/Un général perd son emploi et se reconvertit dans le spectacle.
+Les Visiteurs/Deux hommes du passé découvrent les toilettes et la sonnette.
+Pirates des Caraïbes/Un capitaine sans bateau court partout avec du maquillage qui coule.
+Terminator/Un robot nu arrive du futur et réclame des vêtements.
+Wall-E/Un éboueur solitaire tombe amoureux d’une clé USB volante.`),
+// film dont on fredonne la musique
+bo:rows(`Star Wars
+Titanic
+Harry Potter
+Le Roi lion
+Les Dents de la mer
+Rocky
+Mission : Impossible
+James Bond
+Indiana Jones
+Jurassic Park
+Pirates des Caraïbes
+SOS Fantômes
+La Reine des neiges
+Grease
+Dirty Dancing
+Pulp Fiction
+Kill Bill
+Le Parrain
+La Panthère rose
+Le Bon, la Brute et le Truand
+Le Fabuleux Destin d’Amélie Poulain
+Les Choristes
+Taxi
+Le Livre de la jungle
+Aladdin
+Retour vers le futur
+La Boum
+Bodyguard
+Top Gun
+Ghost
+Fame
+Flashdance
+Mary Poppins
+La La Land
+Gladiator
+Le Seigneur des anneaux
+Batman
+Superman
+Sister Act
+Vaiana`),
+// thème du duel
+duel:rows(`Un film avec un animal comme héros
+Un film avec un bateau
+Un film qui se passe dans l’espace
+Un film avec Louis de Funès
+Un film de super-héros
+Un film qui fait pleurer
+Un film de Noël
+Un film d’horreur
+Un film avec un mariage
+Un film qui se passe à Paris
+Un film qui se passe à New York
+Un film avec un seul mot dans le titre
+Un film avec un prénom dans le titre
+Un film avec un chiffre ou un nombre dans le titre
+Un film avec une couleur dans le titre
+Un film avec un animal dans le titre
+Un film d’animation Disney
+Un film Pixar
+Un film avec un vampire ou un zombie
+Un film avec un robot
+Un film avec une course-poursuite
+Un film qui a au moins trois épisodes
+Un film avec Tom Cruise
+Un film avec Leonardo DiCaprio
+Un film avec Omar Sy
+Un film avec Jean Dujardin
+Un film de Steven Spielberg
+Un film tiré d’un livre
+Une comédie française
+Une comédie musicale
+Un film de guerre
+Un film qui se passe à l’école
+Un film avec un braquage
+Un film avec un avion
+Un film qui se passe à la mer
+Un film avec des enfants comme héros
+Un film avec un méchant célèbre
+Un film que tout le monde a vu sauf toi
+Un film sorti avant ta naissance
+Un film avec un voyage dans le temps
+Un film de sport
+Un film avec Christian Clavier`)};
+
 /* ---------- Réseau : relais MQTT publics, messages chiffrés ----------
    Tout passe par deux relais à la fois, pour que la partie continue si l'un tombe.
    Un premier chiffrement utilise le code de la partie. Un second, propre à chaque
@@ -2526,6 +2779,9 @@ manches:{n:'Trois manches',c:'#8ed4f5',k:'#0b2a3d',min:4,max:18,p:'Les mêmes ca
 dessin:{n:'Dessin téléphoné',c:'#b9e26b',k:'#1d2f05',min:3,max:12,p:'Une phrase, un dessin, une devinette, un dessin… et rien ne ressort intact.',time:'10 à 20 min',
  opt:[num('e','Étapes par album',3,12,n=>Math.min(12,Math.max(3,Math.min(n,8))),{h:'Au plus une par joueur'}),num('s','Secondes pour dessiner',30,180,80,{st:10})],
  rules:['Chacun écrit une phrase, la plus bizarre possible.','La phrase passe au joueur suivant, qui la dessine avec son doigt.','Le suivant ne voit que le dessin et écrit ce qu’il croit reconnaître. Un autre dessine cette nouvelle phrase, et ainsi de suite.','À la fin du temps, ton dessin ou ton texte part tout seul.','L’hôte dévoile les albums étape par étape sur tous les téléphones.']},
+cine:{n:'Silence, ça tourne !',c:'#b71f35',k:'#fff1dc',min:4,max:18,p:'Mimez, fredonnez, résumez : deux équipes s’affrontent sur le cinéma.',time:'20 à 40 min',
+ opt:[num('v','Épreuves à collectionner',3,6,5,{h:'La première équipe qui en a autant de différentes gagne'}),num('s','Secondes pour deviner',20,60,30,{st:5})],
+ rules:['Deux équipes sont tirées au sort. À chaque tour, un joueur lance le dé, qui choisit une des six épreuves.','Quiz : trois réponses possibles, une seule tentative.','Mime : des gestes et des bruits, sans un mot.','Cinq mots : exactement cinq mots, sans le titre, les mots interdits ni le nom des acteurs.','Pire résumé : lis un résumé raté du film, ton équipe trouve le titre.','Fredonne : la musique du film, sans les paroles.','Duel : les équipes citent chacune leur tour un film sur le thème. 15 secondes par réponse.','Épreuve réussie, badge gagné. Si le dé retombe sur un badge que vous avez, vous pouvez relancer une fois.']},
 qui:{n:'Qui de nous…',c:'#ffe27a',k:'#3d1c00',min:3,max:18,p:'Qui se perdrait avec un GPS ? Votez, puis assumez.',time:'sans limite',opt:[],
  rules:['La même question s’affiche chez tout le monde.','Votez en secret pour la personne qui y ressemble le plus.','Le plus désigné prend le point, et peut se défendre.']}};
 const ROLE={loup:['Loup-Garou','Chaque nuit, dévorez un villageois. Le jour, faites-vous oublier.'],villageois:['Villageois','Tu n’as que ton flair. Trouve les loups pendant le débat.'],voyante:['Voyante','Chaque nuit, découvre le vrai rôle d’un joueur.'],sorciere:['Sorcière','Deux potions pour toute la partie : une pour sauver, une pour tuer.'],chasseur:['Chasseur','Si tu meurs, tu emportes quelqu’un avec toi.'],salvateur:['Salvateur','Chaque nuit, protège un joueur des loups, jamais le même deux fois de suite.']};
@@ -2566,7 +2822,7 @@ const lgDawn=x=>{const K=H.K;let saved=false;if(x=='vie'&&K.vic!=null){H.vie=0;s
 const ucOrder=()=>{const a=mix(alive()),k=Math.max(0,a.findIndex(i=>H.P[i].r!='w'));H.order=[...a.slice(k),...a.slice(0,k)]};
 const norm=s=>String(s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/œ/g,'oe').trim().replace(/^(l['’]|les? |la |une? |des? )/,'').replace(/[^a-z0-9]/g,'').replace(/[sx]$/,'');
 const near=(a,b)=>{if(a==b)return true;if(b.length<5||Math.abs(a.length-b.length)>1)return false;let i=0;while(i<a.length&&a[i]==b[i])i++;return a.slice(i+1)==b.slice(i+1)||a.slice(i)==b.slice(i+1)||a.slice(i+1)==b.slice(i)};
-const teams=()=>{const t=O().t;H.T=range(t).map(()=>({p:[],s:0,k:0}));mix(all()).forEach((p,i)=>H.T[i%t].p.push(p));H.t=0;H.r=1;go('tm-teams')};
+const teams=()=>{const t=O().t||2;H.T=range(t).map(()=>({p:[],s:0,k:0}));mix(all()).forEach((p,i)=>H.T[i%t].p.push(p));H.t=0;H.r=1;go('tm-teams')};
 const speaker=()=>{const t=H.T[H.t];return t.p[t.k%t.p.length]};
 const newCard=()=>{H.cur=H.g=='interdits'?draw('taboo',TABOO):H.pile[0]};
 const tmEnd=()=>{if(H.g=='manches'){const m=new Map;for(const l of H.log)m.set(l.c,l);H.log=[...m.values()]}go('tm-sum')};
@@ -2581,7 +2837,14 @@ const deSave=()=>{const s=H.s;for(const i of all()){const v=H.ans[i],c=deAlbum(i
  if(++H.s<deSteps())deStep();else go('de-show',{c:0,e:1})};
 const deText=c=>[...H.alb[c]].reverse().find(x=>x.t)?.t||'';
 const PIC=/^(?:[0-9ab][0-2](?:[0-9a-v]{4})+;)*$/;
+// Silence, ça tourne !
+const CATS=['quiz','mime','mots','resume','bo','duel'];
+const badges=t=>t.w.filter(Boolean).length;
+const ciRoll=()=>go('ci-roll',{cat:null,re:0,ok:null});
+const ciDraw=()=>{const c=H.cat=rnd(6),L=CINE[CATS[c]],a=draw('c-'+CATS[c],L);let b=a;if(c)while(b==a)b=draw('c-'+CATS[c],L);H.two=c?[a,b]:[a];H.mixq=mix([1,2,3])};
+const ciEnd=(ok,why)=>go('ci-res',{ok:ok?1:0,why});
 const START={
+cine(){teams();H.T.forEach(t=>t.w=[0,0,0,0,0,0])},
 dessin(){H.gid=String(Date.now());H.ord=mix(all());H.alb=all().map(()=>[]);H.s=0;deStep()},
 loup(){const o=O(),n=n_(),r=[...Array(o.w).fill('loup'),...['voyante','sorciere','chasseur','salvateur'].filter(k=>o[k])];while(r.length<n)r.push('villageois');
  H.P=mix(r).map(r=>({r,a:true,l:null,seen:[]}));if(o.love){const[a,b]=mix(range(n));H.P[a].l=b;H.P[b].l=a}
@@ -2618,6 +2881,7 @@ lobby(){H.g=null;H.R=[];go('lobby')},
 kick(i,pid){if(['lobby','setup'].includes(H.v)&&pid!=H.pl[0].pid)H.pl=H.pl.filter(p=>p.pid!=pid)},
 inc:step(1),dec:step(-1),tog(i,k){const x=GAMES[H.g]?.opt.find(x=>x.k==k&&x.t);if(x){O()[k]=O()[k]?0:1;O()['_'+k]=1}},
 start(){if(!H.g||!(H.v=='setup'||/-end$|tm-teams/.test(H.v)))return;if(badFor(H.g))return go('setup');H.R=H.pl.map(p=>p.pid);START[H.g]()},
+skip(){if(!['tm-ready','ci-roll','ci-card'].includes(H.v)||online(seat(H.R[speaker()])||{}))return;H.T[H.t].k++;H.g=='cine'?ciRoll():go('tm-ready')},
 force(){if(H.need.length&&RES[H.v])RES[H.v]()},
 next(){const w={
  'lg-sleep':lgNight,
@@ -2628,8 +2892,17 @@ next(){const w={
  'es-talk'(){H.rest=Math.max(0,(H.until-Date.now())/1000);go('es-vote',{need:all()})},
  'de-show'(){if(H.e<H.alb[H.c].length)H.e++;else if(H.c<H.alb.length-1){H.c++;H.e=1}else return go('de-end');H.ph++},
  'pi-end':piNext,'qu-end':quNext,'qu-vote':quNext,
- 'tm-teams'(){go('tm-ready')}}[H.v];w?.()}};
+ 'tm-teams'(){H.g=='cine'?ciRoll():go('tm-ready')}}[H.v];w?.()}};
 const ACT={
+roll(i){if(H.v=='ci-roll'&&i==speaker()){ciDraw();go('ci-card')}},
+ciRe(i){if(H.v=='ci-card'&&i==speaker()&&!H.re&&H.T[H.t].w[H.cat]){H.re=1;ciDraw();go('ci-card')}},
+ciGo(i,x){const c=H.two?.[+x];if(H.v!='ci-card'||i!=speaker()||c==null)return;H.film=c;H.side=H.t;H.said=0;go('ci-play',timer(H.cat==5?15:O().s))},
+ciOk(i){if(H.v=='ci-play'&&H.cat>0&&H.cat<5&&i==speaker())ciEnd(1)},
+ciBad(i){if(H.v!='ci-play'||!H.cat)return;const mine=H.T[H.t].p.includes(i);if(H.cat==5){const s=H.T.findIndex(t=>t.p.includes(i));if(s!=H.side)ciEnd(s==H.t,'faute')}else if(!mine||i==speaker())ciEnd(0,mine?'abandon':'faute')},
+ciSay(i){if(H.v!='ci-play'||H.cat!=5||!H.T[H.side].p.includes(i))return;H.side=1-H.side;H.said++;H.ph++;Object.assign(H,timer(15))},
+ciQuiz(i,x){x=+x;if(H.v=='ci-play'&&!H.cat&&i==speaker()&&[1,2,3].includes(x)){H.rep=x;ciEnd(x==1,'quiz')}},
+ciFix(i){if(H.v=='ci-res'&&(i==0||i==speaker()))H.ok=H.ok?0:1},
+ciNext(i){if(H.v!='ci-res'||!(i==0||i==speaker()))return;const t=H.T[H.t];if(H.ok){t.w[H.cat]++;t.s++}t.k++;if(badges(t)>=O().v)return go('ci-end',{win:H.t});H.t=(H.t+1)%H.T.length;ciRoll()},
 ready(i){if(H.v=='card')answer(i,1)},
 pick(i,x){x=x=='vie'?x:+x;if(!H.need.includes(i))return;
  if(H.v=='lg-night'){const p=H.P[i];if(!lgTargets(i).includes(x))return;
@@ -2660,6 +2933,7 @@ const act=(pid,a,x,ph)=>{const host=pid==H.pl[0].pid,i=H.R.indexOf(pid);
  if(Object.hasOwn(hostOnly,a)){if(host)hostOnly[a](i,x);return}
  if(i<0||!Object.hasOwn(ACT,a))return;ACT[a](i,x);if(H.v=='lg-night'&&a=='pick'&&H.need.includes(i))nightCheck()};
 const hostTick=()=>{if(H.v=='tm-play'&&H.until&&Date.now()>=H.until){tmEnd();return true}
+ if(H.v=='ci-play'&&H.until&&Date.now()>=H.until){ciEnd(H.cat==5&&H.side!=H.t,'temps');return true}
  // Un joueur absent ne bloque pas le dessin : on attend quelques secondes, puis on continue.
  if(/^de-/.test(H.v)&&H.until&&Date.now()>=H.until+7000){deSave();return true}};
 
@@ -2696,6 +2970,12 @@ const viewFor=pid=>{const i=H.R.indexOf(pid),host=pid==H.pl[0].pid,v=H.v,w={v,ph
   if(v=='de-guess'){const c=deAlbum(i);w.key=key(c,H.s-1);w.pics[w.key]=H.alb[c][H.s-1].d}
   if(v=='de-show'){w.c=H.c;w.total=H.alb.length;w.own=H.ord[H.c];w.more=H.e<H.alb[H.c].length;w.alb=H.alb[H.c].slice(0,H.e).map((x,s)=>{if(x.t!=null)return{by:x.by,t:x.t};w.pics[key(H.c,s)]=x.d;return{by:x.by,k:key(H.c,s)}})}}
  if(H.g=='qui'){w.q=H.qq;if(v=='qu-vote')w.ids=all();if(v=='qu-end')Object.assign(w,{top:H.top,c:H.c,score:H.score})}
+ if(H.T&&H.g=='cine'){w.T=H.T.map(t=>({p:t.p,s:t.s,w:t.w}));w.t=H.t;w.sp=speaker();w.mine=H.T[H.t].p.includes(i);w.goal=O().v;
+  const L=CINE[CATS[H.cat]],card=k=>L[k];
+  if(v=='ci-card'){w.cat=H.cat;w.re=!H.re&&H.T[H.t].w[H.cat]>0;if(i==w.sp&&H.cat)w.two=H.two.map(card)}
+  if(v=='ci-play'){w.cat=H.cat;w.side=H.side;w.said=H.said;w.secs=O().s;if(!H.cat){w.film=[card(H.film)[0]];w.ans=H.mixq.map(k=>[k,card(H.film)[k]])}else if(H.cat==5||i==w.sp||!w.mine)w.film=card(H.film)}
+  if(v=='ci-res')Object.assign(w,{cat:H.cat,ok:H.ok,why:H.why,film:card(H.film),rep:H.why=='quiz'?card(H.film)[H.rep]:null,said:H.said,can:i==0||i==w.sp});
+  if(v=='ci-end')w.win=H.win}
  if(H.T&&(H.g=='interdits'||H.g=='manches')){w.T=H.T.map(t=>({p:t.p,s:t.s}));w.t=H.t;w.r=H.r;w.rmax=O().r;w.sp=speaker();w.mine=H.T[H.t].p.includes(i);w.pile=H.pile?.length;
   if(v=='tm-play'&&(i==w.sp||(H.g=='interdits'&&!w.mine)))w.cur=H.cur;
   if(v=='tm-play')w.got=H.log.filter(l=>l.v>0).length;
@@ -2727,6 +3007,7 @@ piege:svg(`<path fill="#ffb3cb" d="M0 0h320v172H0z"/>${[[22,22,'#fff'],[112,46,'
 interdits:svg(`<path fill="#ffb14d" d="M0 0h320v172H0z"/><path d="M58 88q50-62 102-38 52-24 102 38-48 62-102 62T58 88z" fill="#d42f3d"/><path d="M58 88q102-26 204 0-48 62-102 62T58 88z" fill="#ad1f35"/><path d="M80 86q80-20 160 0-40 34-80 34T80 86z" fill="#3a0a18"/><path d="M98 84q62-14 124 0l-6 12H104z" fill="#fff"/><g transform="rotate(-18 160 90)"><path d="M70 68h180l-7 11 7 11-7 11 7 11H70l7-11-7-11 7-11z" fill="#f4ead2"/><path d="M70 100h180l-3 12H70z" fill="#d8c9a4"/><text x="160" y="103" text-anchor="middle" font-family="Lilita One" font-size="34" fill="#3a1a10">CHUT !</text></g>`),
 manches:svg(`<path fill="#8ed4f5" d="M0 0h320v172H0z"/><circle cx="160" cy="86" r="76" fill="#b5e4fa"/><path d="M122 30h76c0 34-26 42-26 56s26 22 26 56h-76c0-34 26-42 26-56s-26-22-26-56z" fill="#fff"/><path d="M130 48h60c-4 18-22 26-22 38h-16c0-12-18-20-22-38zM126 142c2-20 22-26 34-32 12 6 32 12 34 32z" fill="#e5402a"/><path d="M158 84h4v30h-4z" fill="#e5402a"/><rect x="110" y="16" width="100" height="15" rx="5" fill="#a5683d"/><rect x="110" y="140" width="100" height="15" rx="5" fill="#a5683d"/><path d="M160 16h45q5 0 5 7t-5 8h-45zM160 140h45q5 0 5 7t-5 8h-45z" fill="#7a4526"/>${at(4,72,1,head(5))}${at(216,72,1,head(10))}`),
 dessin:svg(`<path fill="#b9e26b" d="M0 0h320v172H0z"/><path d="M0 172V120q80-30 160-8t160-10v70z" fill="#93c544"/><g transform="rotate(-5 160 86)"><path d="M88 14h146v146H88z" fill="#6f9a2c"/><path d="M82 8h146v146H82z" fill="#fffdf6"/><g fill="none" stroke="#241019" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M122 74l-4-34 20 16q16-6 32 0l20-18-2 36q6 40-34 42-38-2-32-42z"/><path d="M140 80v3M170 78v3M150 94q5 5 10 0M112 88l-18-4M112 98l-18 5M198 86l18-6M198 97l18 4"/></g><path d="M100 134q24-12 48 0t56-4" fill="none" stroke="#e5402a" stroke-width="6" stroke-linecap="round"/></g><g transform="rotate(38 236 110)"><path d="M224 30h24v84h-24z" fill="#ffc52e"/><path d="M236 30h12v84h-12z" fill="#f78a1e"/><path d="M224 114h24l-12 26z" fill="#f2d3ae"/><path d="M231 129h10l-5 11z" fill="#241019"/><path d="M224 16h24v16h-24z" fill="#f27ca2"/></g>${at(2,82,.9,head(3))}`),
+cine:svg(`<path fill="#b71f35" d="M0 0h320v172H0z"/><path d="M-10 0h52q-4 90-52 130zM330 0h-52q4 90 52 130z" fill="#8a1226"/><path d="M160 178L70-10h180z" fill="#d23a4c"/><path d="M-300 150h920v40h-920z" fill="#7a0f20"/><g transform="rotate(-4 160 96)"><path d="M92 66h142v84H92z" fill="#0f0a12"/><path d="M86 60h142v84H86z" fill="#2b2230"/><path d="M86 60h142v18H86z" fill="#fff1dc"/><path d="M96 60h18l-12 18H86v-3zM134 60h20l-12 18h-20zM174 60h20l-12 18h-20zM214 60h14v8l-7 10h-19z" fill="#2b2230"/><g transform="rotate(-14 88 58)"><path d="M86 40h142v18H86z" fill="#fff1dc"/><path d="M86 40h12l12 18H90l-4-6zM118 40h20l12 18h-20zM158 40h20l12 18h-20zM198 40h20l10 15v3h-18z" fill="#2b2230"/></g><path d="M98 96h118M98 114h118M150 96v18M184 96v18" stroke="#fff1dc" stroke-width="3" opacity=".6"/><circle cx="110" cy="130" r="7" fill="#ffc52e"/><path d="M126 130h70" stroke="#fff1dc" stroke-width="4" opacity=".6"/></g>${at(0,84,.86,head(8))}${at(236,84,.86,head(5))}`),
 qui:svg(`<path fill="#ffe27a" d="M0 0h320v172H0z"/><path d="M160 90L60 0h200z" fill="#fff0b3"/>${at(104,44,1.28,head(9))}<path d="M132 58l-6-34 18 14 16-24 16 24 18-14-6 34z" fill="#e5402a"/><path d="M160 14l16 24 18-14-6 34h-28z" fill="#bd2b1c"/><circle cx="160" cy="48" r="5" fill="#fff"/>${[0,1].map(k=>`<g transform="${k?'translate(320 0) scale(-1 1)':''}"><path d="M0 98h26v44H0z" fill="${k?'#2f86c9':'#17897f'}"/><path d="M26 100h26c4-2 38 0 42 1 8 2 8 12 0 13H70c4 4 2 9-2 10 3 4 0 9-4 9 1 5-3 8-8 8H26z" fill="${SK[k?1:0]}"/><path d="M70 114H54M68 124H54M64 133H54" stroke="#0003" stroke-width="2"/></g>`).join('')}`)};
 
 /* ---------- Affichage ---------- */
@@ -2764,13 +3045,14 @@ const rules=g=>`<ol>${GAMES[g].rules.map(r=>`<li>${r}</li>`).join('')}</ol>`;
 const ghost=()=>W.dead_?`<div class="card"><h2>Te voilà hors jeu</h2><p>Regarde la suite sans rien dire.</p></div>${W.roles?`<ul class="list">${W.roles.map(([r,a],i)=>`<li class="${a?'':'x'}"><span style="display:flex;gap:10px;align-items:center">${small(r,36)}${N(i)}</span><b>${R(r)[0]}</b></li>`).join('')}</ul>`:''}`:'';
 const moon=`<svg class="face" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="42" fill="#f7ecc8"/><path d="M50 8a42 42 0 0 1 0 84c18-20 18-64 0-84z" fill="#e8d59e"/><circle cx="34" cy="38" r="7" fill="#e8d59e"/><circle cx="42" cy="66" r="5" fill="#e8d59e"/></svg>`;
 
+const skip=()=>W.host&&W.off?.includes(W.sp)?foot(B('Passer à quelqu’un d’autre','skip','','')):'';
 const V={
 home:()=>`<header>${H1('Jeux de soirée')}<p>Chacun joue sur son téléphone. Une personne crée la partie, les autres rejoignent avec le code.</p></header>
  <form id="join"><label>Ton prénom<input id="name" maxlength="14" autocomplete="given-name" value="${esc(me.name)}" required></label>
  ${L.create?'':`<label>Code de la partie<input id="code" maxlength="5" autocomplete="off" autocapitalize="characters" spellcheck="false" value="${esc(L.code||'')}"></label>`}
  ${L.err?`<p class="err" role="alert">${L.err}</p>`:''}
  <button class="go" data-a="@join">Rejoindre</button>${B('Créer une partie','@create','','','type="button"')}</form>
- <h2>Huit jeux, aucun matériel</h2><div class="posters">${Object.keys(GAMES).map(k=>poster(k)).join('')}</div>`,
+ <h2>Neuf jeux, aucun matériel</h2><div class="posters">${Object.keys(GAMES).map(k=>poster(k)).join('')}</div>`,
 joining:()=>mid(`${H1('Connexion à la partie '+esc(L.code))}<p>${L.slow?'Personne ne répond. Vérifie le code, et que l’hôte a bien la page ouverte.':'Quelques secondes…'}</p>`)+foot(B('Annuler','@leave','','')),
 lobby:()=>`${invite()}<h2>${pl(W.players.length,'joueur')}</h2>${crowd()}${W.host?`<h2>Choisis un jeu</h2><p>Garde cette page ouverte : ton téléphone mène la partie.</p><div class="posters">${Object.keys(GAMES).map(k=>poster(k,1)).join('')}</div>`:`<p class="wait">${esc(W.players[0].n)} va choisir un jeu.</p>`}`,
 setup:()=>{const g=GAMES[W.g],o=W.o;return`<div class="hero">${ART[W.g]}</div>${H1(g.n)}<p>${g.p}</p><h2>Comment jouer</h2>${rules(W.g)}
@@ -2815,7 +3097,7 @@ card:()=>W.did?wait('En attente des autres'):L.flip?mid(`<div class="card">${car
 'pi-end':()=>mid(`${who(W.imp,N(W.imp)+(W.hit?', on t’a eu !':' s’en sort !'))}<p>Sa question était :</p><div class="card"><p class="big" style="font-size:26px">${quest(W.q)}</p></div>${score(W.score)}${ballots(W.votes)}`)+foot(W.host?B('Manche suivante','next')+B('Changer de jeu','lobby','',''):next()),
 
 'tm-teams':()=>`${H1('Les équipes')}${W.T.map((t,i)=>`<div class="card"><h2>Équipe ${i+1}${t.p.includes(W.me)?', la tienne':''}</h2><p>${t.p.map(N).join(', ')}</p></div>`).join('')}${foot(W.host?B('C’est parti','next')+B('Mélanger encore','start','',''):next())}`,
-'tm-ready':()=>{const m=W.sp==W.me;return mid(`${W.g=='manches'?`<div class="card"><h2>Manche ${W.r} : ${['on décrit','un seul mot','on mime'][W.r-1]}</h2><p>${pl(W.pile,'carte')} à trouver</p></div>`:`<p>Tour ${W.r} sur ${W.rmax}</p>`}${who(W.sp,m?'À toi de faire deviner':N(W.sp)+' fait deviner')}<p>${m?'Ton équipe : '+W.T[W.t].p.filter(i=>i!=W.me).map(N).join(', '):W.mine?'C’est ton équipe, prépare-toi à deviner.':W.g=='interdits'?'Équipe adverse : tu verras la carte pour surveiller.':'Écoute bien, les cartes reviendront.'}</p>${teamList()}`)+(m?foot(B('Lancer le chrono','tmGo')):'')},
+'tm-ready':()=>{const m=W.sp==W.me;return mid(`${W.g=='manches'?`<div class="card"><h2>Manche ${W.r} : ${['on décrit','un seul mot','on mime'][W.r-1]}</h2><p>${pl(W.pile,'carte')} à trouver</p></div>`:`<p>Tour ${W.r} sur ${W.rmax}</p>`}${who(W.sp,m?'À toi de faire deviner':N(W.sp)+' fait deviner')}<p>${m?'Ton équipe : '+W.T[W.t].p.filter(i=>i!=W.me).map(N).join(', '):W.mine?'C’est ton équipe, prépare-toi à deviner.':W.g=='interdits'?'Équipe adverse : tu verras la carte pour surveiller.':'Écoute bien, les cartes reviendront.'}</p>${teamList()}`)+(m?foot(B('Lancer le chrono','tmGo')):skip())},
 'tm-play':()=>{const tb=W.g=='interdits',c=W.cur==null?null:tb?TABOO[W.cur]:{w:TIMES[W.cur]},m=W.sp==W.me;return`<div style="text-align:center">${time()}<p>${pl(W.got,'carte')} trouvée${W.got>1?'s':''}</p></div>${mid(c?`${m?'':`<p>${N(W.sp)} ne doit pas dire :</p>`}<div class="card"><p class="big">${c.w}</p>${tb?`<p>${m?'Sans dire':'Ni'}</p><div class="tab">${c.f.map(x=>`<span>${x}</span>`).join('')}</div>`:`<p>${['Décris librement','Un seul mot','Mime, sans parler'][W.r-1]}</p>`}</div>`:who(W.sp,W.mine?'Devine !':'Au tour de l’équipe '+(W.t+1))+`<p>${W.mine?'Regarde '+N(W.sp)+' et dis tes réponses à voix haute.':'Mémorise les cartes sans rien souffler.'}</p>`)}${m?foot(B('Trouvé','card','1')+(tb?`<div class="two">${B('Passer','card','0','')}${B('Faute','card','-1','')}</div>`:B('Passer','card','0','',W.pile<2?'disabled':''))):c&&tb?foot(B('Signaler une faute','card','-1')):''}`},
 'tm-sum':()=>{const s=W.log.reduce((a,l)=>a+l.v,0);return`${H1(W.g=='manches'&&!W.pile?'Tout est trouvé !':'Temps écoulé')}<p>Équipe ${W.t+1} : <b>${pl(s,'pt')}</b> ce tour.${W.can?' Touche une carte pour corriger.':''}</p><div class="names">${W.log.map((l,i)=>l.c==null?'':`<button data-a="fix" data-x="${i}" ${W.can?'':'disabled style="opacity:1"'}><span style="display:flex;justify-content:space-between;gap:10px"><span>${W.g=='interdits'?TABOO[l.c].w:TIMES[l.c]}</span><b>${l.v>0?'Trouvé':l.v<0?'Faute':'Passé'}</b></span></button>`).join('')||(W.log.length?'':'<p>Aucune carte.</p>')}</div>${foot(W.can?B('Valider','tmOk'):`<p class="wait">${N(W.sp)} vérifie les cartes…</p>`)}`},
 'tm-end':()=>{const m=Math.max(...W.T.map(t=>t.s)),w=W.T.map((t,i)=>t.s==m?i+1:0).filter(Boolean);return mid(`${H1(w.length>1?'Égalité !':'L’équipe '+w[0]+' a gagné')}${teamList()}`)+again()},
@@ -2831,9 +3113,26 @@ card:()=>W.did?wait('En attente des autres'):L.flip?mid(`<div class="card">${car
 'de-show':()=>`<p>Album ${W.c+1} sur ${W.total}</p>${H1('L’album de '+N(W.own))}<div class="album">${W.alb.map((x,s)=>`<div class="step">${face(x.by)}<div><small>${N(x.by)} ${x.k?'a dessiné':s?'a vu':'a écrit'}</small>${x.k?pic(x.k):`<p class="say">${esc(x.t)||'(pas de réponse)'}</p>`}</div></div>`).join('')}</div>${foot(next(W.more?'Dévoiler la suite':W.c<W.total-1?'Album suivant':'Terminer'))}`,
 'de-end':()=>mid(`<div class="hero" style="width:100%">${ART.dessin}</div>${H1('Tous les albums sont dévoilés')}<p>Quel est le meilleur dessin de la soirée ? À vous de voter à voix haute.</p>`)+again(),
 
+'ci-roll':()=>{const m=W.sp==W.me;return mid(`${who(W.sp,m?'À toi de lancer le dé':N(W.sp)+' lance le dé')}<p>Pour l’équipe ${W.t+1}${W.mine?', la tienne':''}</p>${trophies()}`)+(m?foot(B('Lancer le dé','roll')):skip())},
+'ci-card':()=>{const m=W.sp==W.me,C=CAT[W.cat];return mid(`<div class="die">${badge(W.cat)}</div>${H1(C[0])}<p>${C[1]}</p>${m&&W.two?`<p><b>${W.cat==5?'Choisis le thème':W.cat==3?'Choisis le film à résumer':'Choisis ton film'}, le chrono part tout de suite.</b></p>`:m?'':`<p>${N(W.sp)} se prépare…</p>`}`)+(m?foot((W.two?W.two.map((f,i)=>B(esc(f[0]),'ciGo',i,'')).join(''):B('Voir la question','ciGo','0'))+(W.re?B('Badge déjà gagné, relancer le dé','ciRe','',''):'')):skip())},
+'ci-play':()=>{const m=W.sp==W.me,C=CAT[W.cat],f=W.film,top=`<div class="dq"><div style="display:flex;gap:10px;align-items:center">${badge(W.cat,44)}<h2 tabindex="-1">${C[0]}</h2></div><div class="time sm" id="t" role="timer">${clock()}</div></div>`;
+ if(!W.cat)return top+mid(`<div class="card"><p class="big" style="font-size:30px">${esc(f[0])}</p></div>${m?`<div class="pick" style="grid-template-columns:1fr">${W.ans.map(([k,a])=>B(esc(a),'ciQuiz',k,'')).join('')}</div><p>Une seule tentative, consulte ton équipe.</p>`:`<ul class="list">${W.ans.map(([,a])=>`<li>${esc(a)}</li>`).join('')}</ul><p>${W.mine?'Aide '+N(W.sp)+' à choisir.':'Ne soufflez rien.'}</p>`}`);
+ if(W.cat==5){const my=W.T[W.side].p.includes(W.me);return top+mid(`<div class="card"><p>Thème</p><p class="big" style="font-size:30px">${esc(f[0])}</p></div>${H1(my?'À vous !':'À l’équipe '+(W.side+1))}<p>${my?'Citez un film, puis touchez le bouton.':'Vérifiez sa réponse.'} ${pl(W.said,'film')} cité${W.said>1?'s':''}.</p>`)+foot(my?B('C’est dit','ciSay'):B('Réponse fausse ou déjà citée','ciBad','',''))}
+ return top+mid(f?`${m?'':`<p>${N(W.sp)} doit faire deviner</p>`}<div class="card">${W.cat==3?`<p>${m?'Lis à voix haute, sans dire le titre':'Le résumé'}</p><p class="big" style="font-size:27px">${esc(f[1])}</p><p>Réponse : <b>${esc(f[0])}</b></p>`:`<p class="big">${esc(f[0])}</p>${W.cat==1?`<p>Idée de scène : ${esc(f[1])}</p>`:W.cat==2?`<p>En cinq mots, sans dire</p><div class="tab">${f.slice(1).map(x=>`<span>${esc(x)}</span>`).join('')}</div>`:'<p>Fredonne, sans les paroles</p>'}`}</div>`:who(W.sp,'Quel est ce film ?')+`<p>${W.cat==1?'Regarde':'Écoute'} ${N(W.sp)} et dis tes réponses à voix haute.</p>`)+(m?foot(B('Trouvé','ciOk')+B('On abandonne','ciBad','','')):f?foot(B('Signaler une faute','ciBad','','')):'')},
+'ci-res':()=>{const f=W.film,d=W.cat==5;return mid(`${badge(W.cat,96,!W.ok)}${H1(W.ok?'Épreuve réussie !':{temps:'Temps écoulé',faute:'Faute !',abandon:'Abandon',quiz:'Mauvaise réponse'}[W.why]||'Raté')}<div class="card">${W.cat==0?`<p>${esc(f[0])}</p><p class="big">${esc(f[1])}</p>${W.ok||!W.rep?'':`<p>Réponse donnée : ${esc(W.rep)}</p>`}`:d?`<p>${esc(f[0])}</p><p class="big">${pl(W.said,'film')} cité${W.said>1?'s':''}</p>`:`<p>Le film était</p><p class="big">${esc(f[0])}</p>`}</div><p>${W.ok?`L’équipe ${W.t+1} gagne le badge ${CAT[W.cat][0]}.`:`Pas de badge pour l’équipe ${W.t+1}.`}</p>${trophies()}`)+(W.can?foot(B('Équipe suivante','ciNext')+B(W.ok?'Compter comme raté':'Compter comme réussi','ciFix','','')):`<p class="wait">${N(W.sp)} valide le résultat…</p>`)},
+'ci-end':()=>mid(`<div class="hero" style="width:100%">${ART.cine}</div>${H1('L’équipe '+(W.win+1)+' a gagné')}<p>${W.T[W.win].p.map(N).join(', ')}</p>${trophies()}`)+again(),
+
 'qu-vote':()=>W.did?wait('Vote envoyé'):`<p>Qui de nous…</p>${H1(WHO[W.q]+' ?')}${pick(W.ids,i=>N(i)+(i==W.me?' (toi)':''))}${foot(ok('Voter')+(W.host?B('Autre question','next','',''):''))}`,
 'qu-end':()=>mid(`<p>${WHO[W.q]} ?</p>${W.top.length?who(W.top[0],W.top.map(N).join(' et ')):H1('Aucun vote')}<ul class="list">${Object.entries(W.c).sort((a,b)=>b[1]-a[1]).map(([i,n])=>`<li><span style="flex:1">${N(i)}<div class="bar" style="width:${n/W.names.length*100}%"></div></span><b>${n} voix</b></li>`).join('')}</ul><details style="width:100%"><summary>Points de la soirée</summary>${score(W.score)}</details>`)+foot(W.host?B('Question suivante','next')+B('Changer de jeu','lobby','',''):next())
 };
+const CAT=[['Quiz','Trois réponses, une seule est bonne.','#2f86c9','<text x="50" y="72" text-anchor="middle" font-family="Lilita One" font-size="62" fill="#fff">?</text>'],
+['Mime','Des gestes et des bruits, mais pas un mot.','#f78a1e','<path d="M26 34q24-12 48 0v18q-4 26-24 30-20-4-24-30z" fill="#fff"/><path d="M34 46q6-6 12 0M54 46q6-6 12 0" fill="none" stroke="#241019" stroke-width="4" stroke-linecap="round"/><path d="M38 60h24" stroke="#241019" stroke-width="5" stroke-linecap="round"/>'],
+['Cinq mots','Exactement cinq mots pour faire deviner le film.','#17897f','<text x="50" y="72" text-anchor="middle" font-family="Lilita One" font-size="62" fill="#fff">5</text>'],
+['Pire résumé','Un film raconté n’importe comment. Lequel ?','#7b4bc4','<path d="M22 28h56v36H52L38 78V64H22z" fill="#fff"/><path d="M32 40h36M32 51h24" stroke="#241019" stroke-width="5" stroke-linecap="round"/>'],
+['Fredonne','La musique du film, sans les paroles.','#e2649a','<path d="M40 26l34-7v42a10 9 0 1 1-7-9V33l-20 4v31a10 9 0 1 1-7-9z" fill="#fff"/>'],
+['Duel','Chaque équipe cite un film à son tour, jusqu’à la panne.','#e0a100','<path d="M20 40h38V28l22 19-22 19V54H20z" fill="#fff"/><path d="M80 66H54v9L38 63" fill="none" stroke="#fff" stroke-width="7"/>']];
+const badge=(c,z=120,off)=>`<svg class="bdg" width="${z}" height="${z}" viewBox="0 0 100 100" role="img" aria-label="${CAT[c][0]}${off?', pas gagné':''}" ${off?'style="opacity:.35"':''}><circle cx="50" cy="50" r="47" fill="#fff1dc"/><circle cx="50" cy="50" r="41" fill="${CAT[c][2]}"/>${CAT[c][3]}</svg>`;
+const trophies=()=>`<ul class="list">${W.T.map((t,i)=>`<li style="display:block"><b>Équipe ${i+1}</b> : ${t.w.filter(Boolean).length} sur ${W.goal}<div class="trow">${t.w.map((n,c)=>badge(c,40,!n)).join('')}</div></li>`).join('')}</ul>`;
 const quest=q=>TRAP[q[0]]?.[q[1]];
 const places=(t,p,a)=>`${H1(t)}<p>${p}</p>${pick(range(PLACES.length),i=>PLACES[i].n,0)}${foot(ok('C’est ici',a)+(a=='spy'?B('Retour','@kill','0',''):''))}`;
 const vote=(t,blank)=>!W.turn?mid(`${H1('Vote en cours')}<p>${W.cnt[0]} sur ${W.cnt[1]} ont voté.</p>${ghost()}`)+forced():W.did?wait('Vote envoyé'):`${H1(t)}<p>Personne ne voit ton choix avant la fin du vote.</p>${pick(W.ids)}${foot(ok('Voter')+(blank?B('Vote blanc','pick','-1',''):''))}`;

@@ -29,6 +29,9 @@ manches:{n:'Trois manches',c:'#8ed4f5',k:'#0b2a3d',min:4,max:18,p:'Les mêmes ca
 dessin:{n:'Dessin téléphoné',c:'#b9e26b',k:'#1d2f05',min:3,max:12,p:'Une phrase, un dessin, une devinette, un dessin… et rien ne ressort intact.',time:'10 à 20 min',
  opt:[num('e','Étapes par album',3,12,n=>Math.min(12,Math.max(3,Math.min(n,8))),{h:'Au plus une par joueur'}),num('s','Secondes pour dessiner',30,180,80,{st:10})],
  rules:['Chacun écrit une phrase, la plus bizarre possible.','La phrase passe au joueur suivant, qui la dessine avec son doigt.','Le suivant ne voit que le dessin et écrit ce qu’il croit reconnaître. Un autre dessine cette nouvelle phrase, et ainsi de suite.','À la fin du temps, ton dessin ou ton texte part tout seul.','L’hôte dévoile les albums étape par étape sur tous les téléphones.']},
+cine:{n:'Silence, ça tourne !',c:'#b71f35',k:'#fff1dc',min:4,max:18,p:'Mimez, fredonnez, résumez : deux équipes s’affrontent sur le cinéma.',time:'20 à 40 min',
+ opt:[num('v','Épreuves à collectionner',3,6,5,{h:'La première équipe qui en a autant de différentes gagne'}),num('s','Secondes pour deviner',20,60,30,{st:5})],
+ rules:['Deux équipes sont tirées au sort. À chaque tour, un joueur lance le dé, qui choisit une des six épreuves.','Quiz : trois réponses possibles, une seule tentative.','Mime : des gestes et des bruits, sans un mot.','Cinq mots : exactement cinq mots, sans le titre, les mots interdits ni le nom des acteurs.','Pire résumé : lis un résumé raté du film, ton équipe trouve le titre.','Fredonne : la musique du film, sans les paroles.','Duel : les équipes citent chacune leur tour un film sur le thème. 15 secondes par réponse.','Épreuve réussie, badge gagné. Si le dé retombe sur un badge que vous avez, vous pouvez relancer une fois.']},
 qui:{n:'Qui de nous…',c:'#ffe27a',k:'#3d1c00',min:3,max:18,p:'Qui se perdrait avec un GPS ? Votez, puis assumez.',time:'sans limite',opt:[],
  rules:['La même question s’affiche chez tout le monde.','Votez en secret pour la personne qui y ressemble le plus.','Le plus désigné prend le point, et peut se défendre.']}};
 const ROLE={loup:['Loup-Garou','Chaque nuit, dévorez un villageois. Le jour, faites-vous oublier.'],villageois:['Villageois','Tu n’as que ton flair. Trouve les loups pendant le débat.'],voyante:['Voyante','Chaque nuit, découvre le vrai rôle d’un joueur.'],sorciere:['Sorcière','Deux potions pour toute la partie : une pour sauver, une pour tuer.'],chasseur:['Chasseur','Si tu meurs, tu emportes quelqu’un avec toi.'],salvateur:['Salvateur','Chaque nuit, protège un joueur des loups, jamais le même deux fois de suite.']};
@@ -69,7 +72,7 @@ const lgDawn=x=>{const K=H.K;let saved=false;if(x=='vie'&&K.vic!=null){H.vie=0;s
 const ucOrder=()=>{const a=mix(alive()),k=Math.max(0,a.findIndex(i=>H.P[i].r!='w'));H.order=[...a.slice(k),...a.slice(0,k)]};
 const norm=s=>String(s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/œ/g,'oe').trim().replace(/^(l['’]|les? |la |une? |des? )/,'').replace(/[^a-z0-9]/g,'').replace(/[sx]$/,'');
 const near=(a,b)=>{if(a==b)return true;if(b.length<5||Math.abs(a.length-b.length)>1)return false;let i=0;while(i<a.length&&a[i]==b[i])i++;return a.slice(i+1)==b.slice(i+1)||a.slice(i)==b.slice(i+1)||a.slice(i+1)==b.slice(i)};
-const teams=()=>{const t=O().t;H.T=range(t).map(()=>({p:[],s:0,k:0}));mix(all()).forEach((p,i)=>H.T[i%t].p.push(p));H.t=0;H.r=1;go('tm-teams')};
+const teams=()=>{const t=O().t||2;H.T=range(t).map(()=>({p:[],s:0,k:0}));mix(all()).forEach((p,i)=>H.T[i%t].p.push(p));H.t=0;H.r=1;go('tm-teams')};
 const speaker=()=>{const t=H.T[H.t];return t.p[t.k%t.p.length]};
 const newCard=()=>{H.cur=H.g=='interdits'?draw('taboo',TABOO):H.pile[0]};
 const tmEnd=()=>{if(H.g=='manches'){const m=new Map;for(const l of H.log)m.set(l.c,l);H.log=[...m.values()]}go('tm-sum')};
@@ -84,7 +87,14 @@ const deSave=()=>{const s=H.s;for(const i of all()){const v=H.ans[i],c=deAlbum(i
  if(++H.s<deSteps())deStep();else go('de-show',{c:0,e:1})};
 const deText=c=>[...H.alb[c]].reverse().find(x=>x.t)?.t||'';
 const PIC=/^(?:[0-9ab][0-2](?:[0-9a-v]{4})+;)*$/;
+// Silence, ça tourne !
+const CATS=['quiz','mime','mots','resume','bo','duel'];
+const badges=t=>t.w.filter(Boolean).length;
+const ciRoll=()=>go('ci-roll',{cat:null,re:0,ok:null});
+const ciDraw=()=>{const c=H.cat=rnd(6),L=CINE[CATS[c]],a=draw('c-'+CATS[c],L);let b=a;if(c)while(b==a)b=draw('c-'+CATS[c],L);H.two=c?[a,b]:[a];H.mixq=mix([1,2,3])};
+const ciEnd=(ok,why)=>go('ci-res',{ok:ok?1:0,why});
 const START={
+cine(){teams();H.T.forEach(t=>t.w=[0,0,0,0,0,0])},
 dessin(){H.gid=String(Date.now());H.ord=mix(all());H.alb=all().map(()=>[]);H.s=0;deStep()},
 loup(){const o=O(),n=n_(),r=[...Array(o.w).fill('loup'),...['voyante','sorciere','chasseur','salvateur'].filter(k=>o[k])];while(r.length<n)r.push('villageois');
  H.P=mix(r).map(r=>({r,a:true,l:null,seen:[]}));if(o.love){const[a,b]=mix(range(n));H.P[a].l=b;H.P[b].l=a}
@@ -121,6 +131,7 @@ lobby(){H.g=null;H.R=[];go('lobby')},
 kick(i,pid){if(['lobby','setup'].includes(H.v)&&pid!=H.pl[0].pid)H.pl=H.pl.filter(p=>p.pid!=pid)},
 inc:step(1),dec:step(-1),tog(i,k){const x=GAMES[H.g]?.opt.find(x=>x.k==k&&x.t);if(x){O()[k]=O()[k]?0:1;O()['_'+k]=1}},
 start(){if(!H.g||!(H.v=='setup'||/-end$|tm-teams/.test(H.v)))return;if(badFor(H.g))return go('setup');H.R=H.pl.map(p=>p.pid);START[H.g]()},
+skip(){if(!['tm-ready','ci-roll','ci-card'].includes(H.v)||online(seat(H.R[speaker()])||{}))return;H.T[H.t].k++;H.g=='cine'?ciRoll():go('tm-ready')},
 force(){if(H.need.length&&RES[H.v])RES[H.v]()},
 next(){const w={
  'lg-sleep':lgNight,
@@ -131,8 +142,17 @@ next(){const w={
  'es-talk'(){H.rest=Math.max(0,(H.until-Date.now())/1000);go('es-vote',{need:all()})},
  'de-show'(){if(H.e<H.alb[H.c].length)H.e++;else if(H.c<H.alb.length-1){H.c++;H.e=1}else return go('de-end');H.ph++},
  'pi-end':piNext,'qu-end':quNext,'qu-vote':quNext,
- 'tm-teams'(){go('tm-ready')}}[H.v];w?.()}};
+ 'tm-teams'(){H.g=='cine'?ciRoll():go('tm-ready')}}[H.v];w?.()}};
 const ACT={
+roll(i){if(H.v=='ci-roll'&&i==speaker()){ciDraw();go('ci-card')}},
+ciRe(i){if(H.v=='ci-card'&&i==speaker()&&!H.re&&H.T[H.t].w[H.cat]){H.re=1;ciDraw();go('ci-card')}},
+ciGo(i,x){const c=H.two?.[+x];if(H.v!='ci-card'||i!=speaker()||c==null)return;H.film=c;H.side=H.t;H.said=0;go('ci-play',timer(H.cat==5?15:O().s))},
+ciOk(i){if(H.v=='ci-play'&&H.cat>0&&H.cat<5&&i==speaker())ciEnd(1)},
+ciBad(i){if(H.v!='ci-play'||!H.cat)return;const mine=H.T[H.t].p.includes(i);if(H.cat==5){const s=H.T.findIndex(t=>t.p.includes(i));if(s!=H.side)ciEnd(s==H.t,'faute')}else if(!mine||i==speaker())ciEnd(0,mine?'abandon':'faute')},
+ciSay(i){if(H.v!='ci-play'||H.cat!=5||!H.T[H.side].p.includes(i))return;H.side=1-H.side;H.said++;H.ph++;Object.assign(H,timer(15))},
+ciQuiz(i,x){x=+x;if(H.v=='ci-play'&&!H.cat&&i==speaker()&&[1,2,3].includes(x)){H.rep=x;ciEnd(x==1,'quiz')}},
+ciFix(i){if(H.v=='ci-res'&&(i==0||i==speaker()))H.ok=H.ok?0:1},
+ciNext(i){if(H.v!='ci-res'||!(i==0||i==speaker()))return;const t=H.T[H.t];if(H.ok){t.w[H.cat]++;t.s++}t.k++;if(badges(t)>=O().v)return go('ci-end',{win:H.t});H.t=(H.t+1)%H.T.length;ciRoll()},
 ready(i){if(H.v=='card')answer(i,1)},
 pick(i,x){x=x=='vie'?x:+x;if(!H.need.includes(i))return;
  if(H.v=='lg-night'){const p=H.P[i];if(!lgTargets(i).includes(x))return;
@@ -163,6 +183,7 @@ const act=(pid,a,x,ph)=>{const host=pid==H.pl[0].pid,i=H.R.indexOf(pid);
  if(Object.hasOwn(hostOnly,a)){if(host)hostOnly[a](i,x);return}
  if(i<0||!Object.hasOwn(ACT,a))return;ACT[a](i,x);if(H.v=='lg-night'&&a=='pick'&&H.need.includes(i))nightCheck()};
 const hostTick=()=>{if(H.v=='tm-play'&&H.until&&Date.now()>=H.until){tmEnd();return true}
+ if(H.v=='ci-play'&&H.until&&Date.now()>=H.until){ciEnd(H.cat==5&&H.side!=H.t,'temps');return true}
  // Un joueur absent ne bloque pas le dessin : on attend quelques secondes, puis on continue.
  if(/^de-/.test(H.v)&&H.until&&Date.now()>=H.until+7000){deSave();return true}};
 
@@ -199,6 +220,12 @@ const viewFor=pid=>{const i=H.R.indexOf(pid),host=pid==H.pl[0].pid,v=H.v,w={v,ph
   if(v=='de-guess'){const c=deAlbum(i);w.key=key(c,H.s-1);w.pics[w.key]=H.alb[c][H.s-1].d}
   if(v=='de-show'){w.c=H.c;w.total=H.alb.length;w.own=H.ord[H.c];w.more=H.e<H.alb[H.c].length;w.alb=H.alb[H.c].slice(0,H.e).map((x,s)=>{if(x.t!=null)return{by:x.by,t:x.t};w.pics[key(H.c,s)]=x.d;return{by:x.by,k:key(H.c,s)}})}}
  if(H.g=='qui'){w.q=H.qq;if(v=='qu-vote')w.ids=all();if(v=='qu-end')Object.assign(w,{top:H.top,c:H.c,score:H.score})}
+ if(H.T&&H.g=='cine'){w.T=H.T.map(t=>({p:t.p,s:t.s,w:t.w}));w.t=H.t;w.sp=speaker();w.mine=H.T[H.t].p.includes(i);w.goal=O().v;
+  const L=CINE[CATS[H.cat]],card=k=>L[k];
+  if(v=='ci-card'){w.cat=H.cat;w.re=!H.re&&H.T[H.t].w[H.cat]>0;if(i==w.sp&&H.cat)w.two=H.two.map(card)}
+  if(v=='ci-play'){w.cat=H.cat;w.side=H.side;w.said=H.said;w.secs=O().s;if(!H.cat){w.film=[card(H.film)[0]];w.ans=H.mixq.map(k=>[k,card(H.film)[k]])}else if(H.cat==5||i==w.sp||!w.mine)w.film=card(H.film)}
+  if(v=='ci-res')Object.assign(w,{cat:H.cat,ok:H.ok,why:H.why,film:card(H.film),rep:H.why=='quiz'?card(H.film)[H.rep]:null,said:H.said,can:i==0||i==w.sp});
+  if(v=='ci-end')w.win=H.win}
  if(H.T&&(H.g=='interdits'||H.g=='manches')){w.T=H.T.map(t=>({p:t.p,s:t.s}));w.t=H.t;w.r=H.r;w.rmax=O().r;w.sp=speaker();w.mine=H.T[H.t].p.includes(i);w.pile=H.pile?.length;
   if(v=='tm-play'&&(i==w.sp||(H.g=='interdits'&&!w.mine)))w.cur=H.cur;
   if(v=='tm-play')w.got=H.log.filter(l=>l.v>0).length;
