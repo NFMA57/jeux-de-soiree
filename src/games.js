@@ -32,6 +32,8 @@ dessin:{n:'Dessin téléphoné',c:'#b9e26b',k:'#1d2f05',min:3,max:12,p:'Une phra
 cine:{n:'Silence, ça tourne !',c:'#b71f35',k:'#fff1dc',min:4,max:18,p:'Mimez, fredonnez, résumez : deux équipes s’affrontent sur le cinéma.',time:'20 à 40 min',
  opt:[num('v','Épreuves à collectionner',3,6,5,{h:'La première équipe qui en a autant de différentes gagne'}),num('s','Secondes pour deviner',20,60,30,{st:5})],
  rules:['Deux équipes sont tirées au sort. À chaque tour, un joueur lance le dé, qui choisit une des six épreuves.','Quiz : trois réponses possibles, une seule tentative.','Mime : des gestes et des bruits, sans un mot.','Cinq mots : exactement cinq mots, sans le titre, les mots interdits ni le nom des acteurs.','Pire résumé : lis un résumé raté du film, ton équipe trouve le titre.','Fredonne : la musique du film, sans les paroles.','Duel : les équipes citent chacune leur tour un film sur le thème. 15 secondes par réponse.','Épreuve réussie, badge gagné. Si le dé retombe sur un badge que vous avez, vous pouvez relancer une fois.']},
+code:{n:'Message codé',c:'#cbb6f2',k:'#24103f',min:4,max:18,p:'Un seul mot pour en faire deviner plusieurs, sans réveiller le mot piégé.',time:'15 à 30 min',opt:[],
+ rules:['Deux équipes, rouge et bleue. Dans chacune, un joueur donne les indices, les autres devinent.','25 mots s’affichent chez tout le monde. Seuls les deux donneurs d’indices voient les couleurs.','À son tour, le donneur envoie un seul mot et un nombre : combien de mots de la grille vont avec son indice. Il ne dit rien d’autre.','Son équipe touche les mots un par un, avec un essai de plus que le nombre annoncé. Elle peut s’arrêter après le premier.','Un mot neutre ou un mot adverse met fin au tour. Le mot piégé, en noir, fait perdre la partie tout de suite.','La première équipe dont tous les mots sont trouvés gagne. Celle qui commence en a 9, l’autre 8.']},
 qui:{n:'Qui de nous…',c:'#ffe27a',k:'#3d1c00',min:3,max:18,p:'Qui se perdrait avec un GPS ? Votez, puis assumez.',time:'sans limite',opt:[],
  rules:['La même question s’affiche chez tout le monde.','Votez en secret pour la personne qui y ressemble le plus.','Le plus désigné prend le point, et peut se défendre.']}};
 const ROLE={loup:['Loup-Garou','Chaque nuit, dévorez un villageois. Le jour, faites-vous oublier.'],villageois:['Villageois','Tu n’as que ton flair. Trouve les loups pendant le débat.'],voyante:['Voyante','Chaque nuit, découvre le vrai rôle d’un joueur.'],sorciere:['Sorcière','Deux potions pour toute la partie : une pour sauver, une pour tuer.'],chasseur:['Chasseur','Si tu meurs, tu emportes quelqu’un avec toi.'],salvateur:['Salvateur','Chaque nuit, protège un joueur des loups, jamais le même deux fois de suite.']};
@@ -93,7 +95,14 @@ const badges=t=>t.w.filter(Boolean).length;
 const ciRoll=()=>go('ci-roll',{cat:null,re:0,ok:null});
 const ciDraw=()=>{const c=H.cat=rnd(6),L=CINE[CATS[c]],a=draw('c-'+CATS[c],L);let b=a;if(c)while(b==a)b=draw('c-'+CATS[c],L);H.two=c?[a,b]:[a];H.mixq=mix([1,2,3])};
 const ciEnd=(ok,why)=>go('ci-res',{ok:ok?1:0,why});
+// Message codé. Couleurs : 0 rouge, 1 bleu, 2 neutre, 3 piégé.
+const mcBoard=()=>{const f=rnd(2);H.words=range(25).map(()=>MOTS[draw('mots',MOTS)]);while(new Set(H.words).size<25)H.words=mix(MOTS).slice(0,25);
+ H.key=mix([...Array(9).fill(f),...Array(8).fill(1-f),...Array(7).fill(2),3]);H.open=Array(25).fill(0);H.t=f;H.clues=[];H.last=null;go('mc-clue',{err:'',pt:{}})};
+const mcLeft=t=>H.key.filter((c,i)=>c==t&&!H.open[i]).length;
+const mcTurn=()=>{H.t=1-H.t;go('mc-clue',{err:'',pt:{}})};
+const mcGuess=i=>H.v=='mc-guess'&&H.T[H.t].p.includes(i)&&i!=speaker();
 const START={
+code(){teams()},
 cine(){teams();H.T.forEach(t=>t.w=[0,0,0,0,0,0])},
 dessin(){H.gid=String(Date.now());H.ord=mix(all());H.alb=all().map(()=>[]);H.s=0;deStep()},
 loup(){const o=O(),n=n_(),r=[...Array(o.w).fill('loup'),...['voyante','sorciere','chasseur','salvateur'].filter(k=>o[k])];while(r.length<n)r.push('villageois');
@@ -131,7 +140,9 @@ lobby(){H.g=null;H.R=[];go('lobby')},
 kick(i,pid){if(['lobby','setup'].includes(H.v)&&pid!=H.pl[0].pid)H.pl=H.pl.filter(p=>p.pid!=pid)},
 inc:step(1),dec:step(-1),tog(i,k){const x=GAMES[H.g]?.opt.find(x=>x.k==k&&x.t);if(x){O()[k]=O()[k]?0:1;O()['_'+k]=1}},
 start(){if(!H.g||!(H.v=='setup'||/-end$|tm-teams/.test(H.v)))return;if(badFor(H.g))return go('setup');H.R=H.pl.map(p=>p.pid);START[H.g]()},
-skip(){if(!['tm-ready','ci-roll','ci-card'].includes(H.v)||online(seat(H.R[speaker()])||{}))return;H.T[H.t].k++;H.g=='cine'?ciRoll():go('tm-ready')},
+rematch(){if(H.v=='mc-end'){H.T.forEach(t=>t.k++);mcBoard()}},
+skip(){if(H.v=='mc-guess'){if(H.T[H.t].p.every(i=>i==speaker()||!online(seat(H.R[i])||{})))mcTurn();return}
+ if(!['tm-ready','ci-roll','ci-card','mc-clue'].includes(H.v)||online(seat(H.R[speaker()])||{}))return;H.T[H.t].k++;if(H.g=='code')H.ph++;else H.g=='cine'?ciRoll():go('tm-ready')},
 force(){if(H.need.length&&RES[H.v])RES[H.v]()},
 next(){const w={
  'lg-sleep':lgNight,
@@ -142,8 +153,19 @@ next(){const w={
  'es-talk'(){H.rest=Math.max(0,(H.until-Date.now())/1000);go('es-vote',{need:all()})},
  'de-show'(){if(H.e<H.alb[H.c].length)H.e++;else if(H.c<H.alb.length-1){H.c++;H.e=1}else return go('de-end');H.ph++},
  'pi-end':piNext,'qu-end':quNext,'qu-vote':quNext,
- 'tm-teams'(){H.g=='cine'?ciRoll():go('tm-ready')}}[H.v];w?.()}};
+ 'tm-teams'(){H.g=='cine'?ciRoll():H.g=='code'?mcBoard():go('tm-ready')}}[H.v];w?.()}};
 const ACT={
+clue(i,x){if(H.v!='mc-clue'||i!=speaker()||!Array.isArray(x))return;const s=String(x[0]).trim().slice(0,24),n=+x[1],k=norm(s);
+ if(!(Number.isInteger(n)&&n>=0&&n<=10))return;
+ if(!k||/\s/.test(s)){H.err='Un seul mot, sans espace.';return}
+ const hit=H.words.find((w,j)=>!H.open[j]&&(norm(w)==k||(norm(w).length>3&&k.includes(norm(w)))||(k.length>3&&norm(w).includes(k))));
+ if(hit){H.err='« '+hit+' » est encore sur la grille. Trouve un autre indice.';return}
+ H.clues.push({t:H.t,w:s,n,got:[]});go('mc-guess',{max:n==0||n==10?25:n+1,said:0,pt:{}})},
+point(i,x){x=+x;if(mcGuess(i)&&H.words[x]&&!H.open[x]){if(H.pt[i]===x)delete H.pt[i];else H.pt[i]=x}},
+reveal(i,x){x=+x;if(!mcGuess(i)||H.pt[i]!==x||H.open[x])return;const c=H.key[x];H.open[x]=1;H.last={by:i,x,c};H.clues.at(-1).got.push([x,c]);H.said++;H.pt={};
+ if(c==3)return go('mc-end',{win:1-H.t,why:'piege'});for(const t of[H.t,1-H.t])if(!mcLeft(t))return go('mc-end',{win:t,why:'tout'});
+ if(c!=H.t||H.said>=H.max)return mcTurn();H.ph++},
+mcStop(i){if(mcGuess(i)&&H.said>0)mcTurn()},
 roll(i){if(H.v=='ci-roll'&&i==speaker()){ciDraw();go('ci-card')}},
 ciRe(i){if(H.v=='ci-card'&&i==speaker()&&!H.re&&H.T[H.t].w[H.cat]){H.re=1;ciDraw();go('ci-card')}},
 ciGo(i,x){const c=H.two?.[+x];if(H.v!='ci-card'||i!=speaker()||c==null)return;H.film=c;H.side=H.t;H.said=0;go('ci-play',timer(H.cat==5?15:O().s))},
@@ -220,6 +242,11 @@ const viewFor=pid=>{const i=H.R.indexOf(pid),host=pid==H.pl[0].pid,v=H.v,w={v,ph
   if(v=='de-guess'){const c=deAlbum(i);w.key=key(c,H.s-1);w.pics[w.key]=H.alb[c][H.s-1].d}
   if(v=='de-show'){w.c=H.c;w.total=H.alb.length;w.own=H.ord[H.c];w.more=H.e<H.alb[H.c].length;w.alb=H.alb[H.c].slice(0,H.e).map((x,s)=>{if(x.t!=null)return{by:x.by,t:x.t};w.pics[key(H.c,s)]=x.d;return{by:x.by,k:key(H.c,s)}})}}
  if(H.g=='qui'){w.q=H.qq;if(v=='qu-vote')w.ids=all();if(v=='qu-end')Object.assign(w,{top:H.top,c:H.c,score:H.score})}
+ if(H.T&&H.g=='code'){const boss=H.T.some(t=>t.p[t.k%t.p.length]==i),end=v=='mc-end';w.T=H.T.map(t=>({p:t.p,b:t.p[t.k%t.p.length]}));w.t=H.t;w.sp=speaker();w.mine=H.T[H.t].p.includes(i);
+  if(v!='tm-teams'){w.boss=boss;w.team=H.T.findIndex(t=>t.p.includes(i));w.words=H.words;w.open=H.open;w.col=H.key.map((c,j)=>boss||end||H.open[j]?c:-1);w.leftT=[mcLeft(0),mcLeft(1)];w.clues=H.clues;w.last=H.last}
+  if(v=='mc-clue'&&i==w.sp)w.err=H.err;
+  if(v=='mc-guess')Object.assign(w,{pt:H.pt,said:H.said,max:H.max});
+  if(end)Object.assign(w,{win:H.win,why:H.why})}
  if(H.T&&H.g=='cine'){w.T=H.T.map(t=>({p:t.p,s:t.s,w:t.w}));w.t=H.t;w.sp=speaker();w.mine=H.T[H.t].p.includes(i);w.goal=O().v;
   const L=CINE[CATS[H.cat]],card=k=>L[k];
   if(v=='ci-card'){w.cat=H.cat;w.re=!H.re&&H.T[H.t].w[H.cat]>0;if(i==w.sp&&H.cat)w.two=H.two.map(card)}
